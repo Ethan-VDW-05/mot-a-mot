@@ -39,6 +39,8 @@ header button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}#snd{wid
 #info{background:var(--night);border-radius:12px;padding:7px 12px;box-shadow:0 4px 0 #0004}#count{font:400 21px/1.1 var(--big)!important;color:var(--gold)}
 .b{display:grid;place-items:center;font:400 28px/1 var(--big);color:var(--ink);background:var(--cream);width:38px;height:36px;border-radius:7px;box-shadow:inset 0 3px 0 #fff9,0 5px 0 var(--creamD);padding:0}
 .g{background:var(--gold);box-shadow:inset 0 3px 0 #fff8,0 5px 0 var(--goldD)}
+#target .b{width:min(38px,calc((min(100vw,520px) - 184px)/var(--n)))}#info{overflow-wrap:anywhere}#goal div:first-child{flex:none}
+#count{white-space:nowrap}
 </style>
 <main><section id="scene">
  <div class="sky" id="s2"></div><div class="sky" id="s3"></div>
@@ -51,7 +53,7 @@ header button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}#snd{wid
 <style>
 #who{flex:1 1 84px;min-height:84px;max-height:150px;display:flex;align-items:flex-end;gap:10px;z-index:2}
 .pal{flex:none;width:66px;height:62px;overflow:visible;transform-origin:50% 100%}
-.pal .lid{animation:bl 4s infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes bl{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.pal .lid{transform:scaleY(0);animation:bl 4s infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes bl{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
 .pal.act{animation:br 1.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05,.94)}}
 .pal.rest{opacity:.75;transform:scale(.82)}
 .pal.hop{animation:hop .6s cubic-bezier(.3,.7,.4,1)}@keyframes hop{0%{transform:scale(1.15,.75)}45%{transform:translateY(-46px) scale(.92,1.12)}80%{transform:translateY(0) scale(1.14,.8)}}
@@ -59,7 +61,7 @@ header button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}#snd{wid
 #msg{flex:1;margin-bottom:20px;display:flex}#msg span{background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 4px 0 #0003}#msg.r{justify-content:flex-end}#msg.r span{border-radius:16px 16px 4px 16px}
 #msg.no span{background:#c4193f;color:#fff}#msg span:empty{display:none}
 #now{display:flex;gap:7px;z-index:1;padding-bottom:9px}
-#now button{flex:1;width:auto;height:clamp(58px,11vh,90px);font-size:clamp(44px,8.5vh,70px);border-radius:12px;box-shadow:inset 0 5px 0 #fff9,0 9px 0 var(--creamD);transition:transform .15s cubic-bezier(.3,1.6,.6,1)}
+#now button{flex:1;width:auto;height:clamp(58px,11vh,90px);font-size:min(clamp(44px,8.5vh,70px),calc(min(100vw,520px)/var(--n)*.68));border-radius:12px;box-shadow:inset 0 5px 0 #fff9,0 9px 0 var(--creamD);transition:transform .15s cubic-bezier(.3,1.6,.6,1)}
 #now button.g{box-shadow:inset 0 5px 0 #fff8,0 9px 0 var(--goldD)}#now button:disabled{color:var(--ink);opacity:1}
 #now button[aria-pressed=true]{transform:translateY(-9px) rotate(-3deg);background:var(--teal);color:#fff;box-shadow:inset 0 5px 0 #fff5,0 18px 0 -1px #0005}
 .shake{animation:s .35s}@keyframes s{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
@@ -98,7 +100,7 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;margin-bottom
 .seg span{display:grid;place-items:center;min-height:50px;background:#fff;border-radius:12px;box-shadow:0 4px 0 var(--creamD);font-size:15px;font-weight:800;text-align:center;line-height:1.15}
 .seg input:checked+span{background:var(--ink);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #000}.seg input:focus-visible+span{outline:3px solid var(--pink)}
 #own,.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#own input,.two input{width:100%;height:50px;border:3px solid var(--creamD);border-radius:12px;background:#fff;text-align:center;font:400 25px var(--big);text-transform:uppercase}#own input::placeholder,.two input::placeholder{color:#6d6a80;text-transform:none;font:600 16px Figtree,sans-serif}
-#err{color:#b01236;font-weight:800;min-height:21px;font-size:15px}#modes{grid-template-columns:1fr 1fr}.nt{margin:0!important;font-size:15px}.two #nm{text-transform:none}#lob{text-align:center}#lobc{display:flex;gap:6px;justify-content:center;margin:14px 0 20px}#lobc .b{width:46px;height:50px;font-size:36px}#lobs{font-weight:800;min-height:44px}#lobq,#quit2{width:100%;min-height:44px;background:none;font-weight:800;margin-top:8px}.go:disabled{opacity:.6}
+#err{color:#b01236;font-weight:800;min-height:21px;font-size:15px}#modes,#levels{grid-template-columns:1fr 1fr}.nt{margin:0!important;font-size:15px}.two #nm{text-transform:none}#lob{text-align:center}#lobc{display:flex;gap:6px;justify-content:center;margin:14px 0 20px}#lobc .b{width:46px;height:50px;font-size:36px}#lobs{font-weight:800;min-height:44px}#lobq,#quit2{width:100%;min-height:44px;background:none;font-weight:800;margin-top:8px}.go:disabled{opacity:.6}
 #close{width:100%;min-height:44px;background:none;font-weight:800;margin-top:8px}
 </style>
 <dialog id="dlg"><form id="form" novalidate>
@@ -107,20 +109,21 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;margin-bottom
 <fieldset><legend>Qui joue ?</legend><div class="seg" id="modes"></div></fieldset>
 <fieldset id="fnet" hidden><legend>Ton prénom et le code du salon</legend><div class="two"><input id="nm" maxlength="12" placeholder="ton prénom" aria-label="Ton prénom" autocomplete="off" spellcheck="false"><input id="cd" maxlength="6" placeholder="code reçu" aria-label="Code du salon" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="nt">Pas de code ? Laisse vide pour créer un salon et inviter quelqu'un.</p></fieldset>
 <fieldset id="flv"><legend>Difficulté</legend><div class="seg" id="levels"></div></fieldset>
-<fieldset id="fown"><legend>Tes propres mots (facultatif)</legend><div id="own"><input id="wa" maxlength="4" placeholder="départ" aria-label="Mot de départ" autocomplete="off" autocapitalize="characters" spellcheck="false"><input id="wb" maxlength="4" placeholder="arrivée" aria-label="Mot à atteindre" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></fieldset><div id="err" role="alert"></div>
+<fieldset id="fown"><legend>Tes propres mots (facultatif)</legend><div id="own"><input id="wa" maxlength="6" placeholder="départ" aria-label="Mot de départ" autocomplete="off" autocapitalize="characters" spellcheck="false"><input id="wb" maxlength="6" placeholder="arrivée" aria-label="Mot à atteindre" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></fieldset><div id="err" role="alert"></div>
 <button class="go">Jouer</button><button type="button" id="close">Fermer</button>
 </form></dialog>
 <dialog id="lob"><h2 id="lobt"></h2><div id="lobc"></div><p id="lobs" role="status"></p><button class="go" id="share">Envoyer le lien</button><button id="lobq">Quitter le salon</button></dialog>
+<script src="mots.js?v=2"></script>
 <script>
 {
-// Listes de mots de 4 lettres, collés bout à bout, sans accents
-const cut=s=>s.match(/.{4}/g);
-const ALL=new Set(cut("abatabbeableaboiabotabriabusaccuacesacheacmeacneaconacreactaacteadneadosaedeaeraaereafinafroageeagesaghaagioagiragisagitaguiahanaidaaideaiesaiguaijeaileailsaimaaimeaineairaaireairsaiseaisyaleaalesalfaallaallealloaloialpealtoalunamasamenameramesamieamisamokamuianalanaranesangeanisanonanseanteanusaoutapexapicapisapreaptearasarcsarduarecaresariaarmaarmeartsarumaspeasseastiastuatilatonatreaubeaugeauneauraautoavalavecavenaveuavezavisaxaiaxasaxataxeeaxeraxesaxezaxisayezazurbabababybacsbaiebailbainbaisbalsbancbangbansbardbarnbarsbasabasebatabatebathbatibatsbaudbauxbavabavebayabayebeaibeasbeatbeaubebebecsbeerbeesbeezbegubekebelabelebenibersbetabetebeurbeysbibibicsbidebiefbienbilabilebillbinabinebisabisebitabitebitsbledblesbletbleublocboasbobobobsbockbodyboerboisboitbolsbomebondbonibonsboomborabordborebortbossbotebotsboucboueboumbousboutboxaboxeboysbraibranbrasbrefbricbriebrinbriobrisbrocbroubrrrbruibrunbrusbrutbueebuesbuisbullbunaburebuscbusebushbutabutebutscabscacacadecadicafecagecaidcakecalacalecalfcalocalscamecampcanacanecapecapscaricarscasacasecashcaticavacavececicedacedecelacelecenecenscentcepecepscerfceuxchahchaichapcharchaschatchefcherchezchiachicchiechocchouchuechuschutciaocielcilscimecinecinqciracirecitaciteclamclanclapclefclesclicclinclipclosclotclouclubcocacocococucodacodecoincoiscoitcokecolacolocolscoltcomaconeconfconiconscoolcoopcoqscorscosycotacotecoticoudcoupcourcouscoutcraccrancreacreecriacriccriecrincriscroccruecruscrutcubacubecuircuiscuitculaculeculscuracurecuvacuvecyanczardadadaimdaisdamadamedansdarddatadatedealdecadecidecodecudefidejadelademedemidemodenidentdeuxdeysdicodieudimedinadinedingdiradiredisediteditoditsdivadivedockdocudodododudogedoisdoitdoladoledolsdomedonadoncdonsdontdopadopedoradoredorsdortdosadosedotadotedotsdouadouedoumdouxdoxadragdrapdropdruedrusdualduceducsduelduesduitduneduosdupadupeduraduredurseauxebatecheechoechuecotecruecusedamedeneditegalelanelfeeliselitelleelueeluselutembuemetemeuemiaemieemiremisemitemoiemouemueemusemutentaenteenvieonseparepeeepiaepieepiseresergseroserraerreerseesseestuetaietaletatetauetesetocetreetuieueseuroexilexitexpofacefadafadefadofaimfaisfaitfaixfamefanafanefaonfardfarofarsfartfatsfautfauxfaxafaxefealfeesfelafelefendferafersferufetafetefetufeuefeusfeuxfevefiaifiasfiatficsfieefieffielfierfiesfieufiezfigefilafilefilmfilsfinefinifinsfionfiscfixafixeflacflanflicflocflopflotfloufluafluefluofluxfocsfoiefoinfoisfolkfolsfondfontfootforaforeforkforsfortfouifourfousfoutfoxefracfraifretfricfrisfritfrocfuelfugufuiefuirfuisfuitfullfumafumefunkfusafusefutefutsgadegagagagegagsgaiegaingaisgalagalegalsganggantgapsgaragaregarsgatagategaurgavagavegaysgazagazegeaigeekgelagelegelsgemigenagenegensgentgeragereginsgirlgitagiteglasgluiglusgnongnougoalgobagobegodagodegogogoimgojigolfgondgonggordgoregoumgourgoutgrasgraugreagrecgreegresgrilgrisgroggrosgrueguaigueagueeguesguetguisgurugussgymshadjhaiehaikhairhaishaithakahalahalehallhaloharoharthasehasthatahatehauthavahavehaviheinhelahelehereheroheurhierhieshifihilehoirholahomehomohorshotehouahouehouphouxhuaihuashuathueehuerhueshuezhuishuithumahumehunehureibisideeidemidesigneigueilesilotimamimbuincaindeinduinfoinneinoxinsuintiiodaiodeionsiotairaiirasiresirezirisisbaissuitemitouiuleivesivreixiajackjadejainjaisjalejansjanvjarsjasajasejavajazzjeanjeepjerkjetajetejetsjeunjeuxjobsjoiejojojolijoncjotajouajouejougjouijourjubejudojugejuifjuinjupejurajurejuryjutajutekakikalikamikanskartkatakavakawakepikhankhatkholkickkiefkifskikikilokilskiltkirskitskiwikolakorekrakksarkvaskwaslabolacalacelacsladsladylaiclaidlaielaislaitlamalamelandlapalapelapslardlavalavelayalayelegelegslentlesaleselestleurlevaleveliailiasliatlicelidoliedlieelienlierlieslieuliezliftligelimalimelinolionliralireliselitalitelitslivelobalobelobslochlocolodslofalofelofsloftlogelogoloinloirloislololonglooklordlorilorslotelotilotolotsloualouelouplovalovelueslugeluisluitlululumplunelutaluteluthluxaluxelynxlyrelysalysemachmacsmagemaiamaiemailmainmaismakimalemalimaltmamamamymanamansmarcmaremarimarkmarsmatamatemathmatimatsmauxmaximayamayemayomeatmecsmedemegamegimelamelemelomemememomenamenemensmentmenumeremersmesamessmetametsmeufmeusmeutmiammicamidimielmienmiesmilemilsmimamimemimiminamineminimiramiremiromirsmisamisemisomissmitamitemixamixemocomodemoiemoismokamolemolsmolymomemonomontmordmoremorsmortmotomotsmoudmouemousmoutmoxamoyemuaimuasmuatmueemuermuesmuetmuezmugemugimuidmulemunimuramuremurimursmusamuscmusemustmutamutenaannafenagenaifnainnaisnaitnajanananaosnardnasenazenazineckneesnefsnegoneneneonnerdnerfnetsneufneveniainiasniatnidsnieenierniesnieznifenifsnixenocenoelnoienoirnoixnomenomsnonenononopanopenordnotanotenouanouenousnovanovenoyanoyenuainuasnuatnueenuernuesnueznuisnuitnulsobeiobelobitobusocraocreodesoeiloeufogreohmsoiesoingointolimolleometomisomitonceondeonyxonzeopenopesoptaopteopusoralorbeordiordooreeoresorgeorinorleormeornaorneoryxosaiosasosatoseeoserosesosezossuotaiotasotatoteeoterotesotezouedouieouirouisouitoursoustouzoovesovinovnioyatpackpacspagepaiepainpairpaispaitpaixpalepalipalspamapamepanapanepanspaonpapapapepapipapyparaparcparepariparspartparupatapatepatipavapavepayapayepayspeanpeaupelapelependpenepeonpepeperdpereperfperiperspesapesepesopetapetepeuhpeulpeurpeutpeuxpezepfftpiafpianpicapicspiedpiespieupifapifepifspigepilapilepinepinspionpipapipepipipirepisepitapitepiveplanplatpliaplieplisplocplotplusplutpneupoilpoispoixpolepolipolopolypondpontpoolpopeporcporeportposaposepostpotepotspoufpourpouxprespretpriaprieprispritprixprofprosproupuaipuaspuatpubspucepueepuerpuespuezpuispullpumapunapunipunkpupepurepursputeputtpuysquadquaiquelquizquoiracerackradaraderaftrageraiaraidraierailraisrajarakiralaraleramarameramirangraniranzraparaperaptrarerasaraserashratarateratsraveravirayarayereacreairealreasreatrecuredureelreerreesreezregiregsreinreisreluremsrendrenerepsrepuretsrevareverevurhesrhumrialriasridariderielrienriesriezriftrimarimeringripariperirarireriterivariverixerobaroberobsrockrocsrodaroderoisrolerondroofrosaroserosirotaroterotirotsrouaroueroufrouirouxruairuasruatruderueeruerruesruezrugirunerusaruserushrutssacssagasagesainsaissaitsakesakisalasalesalisamesanasangsanssapasapesarisatisaufsaursautsaxesaxoscanscatsciascieseausecsseinselfselssemasemesenesenssentsepsseptseraserfserssertsetsseulsevesevisexesexyshahshowsialsiedsieesiensillsilosilssimasiresirssisesitesiumskaiskiaskieskifskinskisslamslipslowsmogsnobsocssodasodesofasoftsoiesoifsoinsoirsoissoitsojasolesolosolssomasonosonssontsoresorssortsotssouesouksoulsoussoyaspamspotstarstemstepstopstucsuaisuassuatsubisucasucesucssueesuersuessuezsuiesuifsuissuitsumosuresurfsurisursswaptacotacstacttaeltaietaintaistaittalatalctaletanktanstanttaontapatapetapitaratardtaretaritarotatatatetauxtaxataxetaxitechteckteesteksteletelltelstendtenutesttetatetetetuthaithesthonthymtianticstientifstigetikitilttinstinttipitiratiretirstisatisetititocstofutogetoittoletolutomatometondtongtonstopatopetopotopstordtoretorstorttorytototouatouetourtoustouttouxtractramtrektrestriatrietrintriotriptristroctroptrottroutructsartuaituastuattubatubetubstueetuertuestueztufstunetupiturcturftutotututypatypetypotzarubaculnaulveunauunesunieunirunisunitupasureeuresurgeurneurususaiusasusatuseeuserusesusezuvaluveevagivainvairvaisvalsvaluvampvansvapevarsvasevautvauxveauvecuvedavelaveldveleveloveluvendventvenuversvertvetevetovetsvetuveufveutveuxvexavexevicevidavideviesvifsvilevilsvinavinevinsvintviocviolviravirevisavisevitevivevlanvoeuvoievoirvoisvoitvoixvolavolevolsvoltvomivontvotavotevouavouevousvracvraivueswattwhigwifiwikiyackyaksyangyardyensyetiyeuxyeyeyogayogiyoleyuanyuzuzainzanizebuzeeszelezendzerozetazibazibezigszinczizizonazonezoomzooszoukzozo")); // tous les mots acceptés
-const COM=new Set(cut("abatabbeabriabusacneacteafinageeagesagiragisagitaideaiesaiguaijeaileaimeaineaireairsaiseallealloamasameramesamieamisanesangeaoutarmeartsaubeauraautoavalavecaveuavezavisaxeeaxesayezazurbacsbaiebailbainbancbangbarsbasebatibatsbauxbavebeatbeaubebebeerbetabetebidebienbisebitsbledbleublocboisboitbondbonsboombordbossboucboueboumboutboxebrasbrefbriebrinbriobrisbrunbrutbushbutebutscafecagecalecamecampcapecapscarscasacasecavececicelacentcerfceuxcharchatchefcherchezchicchiechocchouchutciaocielcilscinecinqcireciteclanclefclesclicclinclipclosclouclubcococodecoincolscomaconecotecoupcourcoutcrancreacreecriecriscruecruscubecuircuitcurecuvedamedansdatadatedecudefidejadelademidentdeuxdieudingdiradiredisediteditsdoisdoitdomedoncdonsdontdoredorsdortdosedotedouedouxdrapducsduelduesdunedupeduredurseauxechoegalelanelfeelleelueelusemetemisemueepeeestuetatetesetreetuieuroexilfacefadefaimfaisfaitfautfauxfeesferafersfetefeuxfierfigefilefilmfilsfinefinifinsfixeflanflicflotfloufluxfoiefoinfoisfondfontfootfortfourfretfricfuirfuisfuitfumefutsgagegaingaisgalagaleganggantgaregarsgavegelegenegensgeregitegoalgolfgoutgrasgrecgresgrisgrosgrueguethaiehaishallhalohautheinhierhorshotehuishuitideeidemilesilotirisissuivrejadejazzjeepjetejetsjeuxjobsjoiejolijouajouejougjourjudojugejuinjupejurajurejurykartkilokitslacslaiclaidlaitlamalamelardlavelegslentleurlevelicelieelienlierlieslieulionlirelitslobeloftlogelogoloinloirloislonglorslotolotsloueloupluneluxelynxmagemailmainmaismaremarimarsmauxmecsmelemememenementmenumeremersmetsmidimielmienmineminimiremisemissmodemoismontmoremortmotomotsmousmuetmunimuremursmusenagenaifnainnaitneesnerfnetsneufnidsniernoelnoienoirnoixnomsnordnotenousnoyenuesnuitnulsobusoeiloeufogreoiesomisondeonzeopteoralorgeorneoserosesosezoterouedouieoursovnipagepaiepainpairpaixpalepanspapapapepapyparcparepariparspartparupatepavepayepayspeaupelepepeperdpereperipesepeurpeutpeuxpiafpicspiedpigepilepinspionpipepirepiseplanplatplieplispluspneupoilpoispolepolipolopontporcportposepotepotspoufpourpouxprespretprieprispritprixprofprospucepuispullpumapunipurepursputequaiquelquoiraceraderageraidraierailraleramerangrareraserateratsravirayerealrecureelreinrelurendreverevurhumriderienrimerireriteriveroberockroisrolerondroserotirouerouxruderuesrusesacssagasagesainsaissaitsalesangsanssaufsautscieseausecsseinselssemesenssentseptseraserssertsetsseulsevesiensiresiteskisslipsodasoiesoifsoinsoirsoissoitsojasolesolosolssonssontsorssortsoulsoussubisuissuitsuresurfsurstacttaintaistaittanttapetardtaretatetauxtaxetaxiteletelstendtenutesttetetetuthontientigetiretirstoittoletometonstordtorttourtoustouttouxtramtrestriotroptrottroutructubetueetuertuestueztunetypeunieunirunisuniturnevainvaisvaluvasevautvauxveauvecuvelovendventvenuversvertvetovetuveufveutveuxvexevicevideviesvifsvinsvintviolvirevisavisevitevivevoeuvoievoirvoisvoitvoixvolevolsvomivontvotevouevousvracvraivuesyeuxyogazelezerozinczone")); // mots courants : tirages, indices, ordinateur
-const NOM=cut("bainbancbeaubetebleuboisbordboucboueboxebrascagecapecavecentcerfchatchefchoucielcinqcireclefclescloucoinconecotecoupcourcriscubecuircuvedamedatedentdeuxdieudosedrapduelduneeauxelanetuifacefaimfaitfetefeuxfilefilmfilsfinefoiefoinfondfourgaingantgaregolfgoutgrasgrisgroshallhierhuitjadejazzjeuxjoiejourjugejuinjupekilolaitlamalamelardlaveleurlienlieulionlitslogelotoloupluneluxemagemailmainmaremarsmenumeremidimielminemodemoismontmortmotomotsmuetnainnerfnidsnoelnoirnoixnordnuitoeiloeufogreondeourspagepainpaixpapeparcpartpatepayspeauperepeurpiedpilepionpipepireplanplatpneupoilpoispolepolipontporcportposepouxprixpucepullpumaquairacerageraierailramerangratsreveriderireriveroberockroisrolerondroserouerusesagesalesangsaufseauseinsensseptsiresitesodasoiesoifsoirsojasolssonssorttardtaxetetethontoittometourtouxtramtroutructubevaseveauveloventversvertvicevidevinsvoixvolevoteyeuxzerozinczone"); // mots de départ et d'arrivée
+// Listes de mots de 4, 5 et 6 lettres, voir mots.js
+const cut=o=>Object.entries(o).flatMap(([n,s])=>s.match(new RegExp(`.{${n}}`,"g")));
+const ALL=new Set(cut(MOTS.ALL)); // tous les mots acceptés
+const COM=new Set(cut(MOTS.COM)); // mots courants : tirages, indices, ordinateur
+const NOM=cut(MOTS.NOM); // mots de départ et d'arrivée
 const $=i=>document.getElementById(i),AZ="abcdefghijklmnopqrstuvwxyz",up=s=>s.toUpperCase();
-const MODES={solo:"Seul",net:"En ligne à deux",duo:"À deux, un tél.",bot:"Contre l'ordi"},LV={facile:[3,3],moyen:[4,5],dur:[6,9]};
-const near=(w,S)=>{const r=[];for(let i=0;i<4;i++)for(const c of AZ){const x=w.slice(0,i)+c+w.slice(i+1);if(c!==w[i]&&S.has(x))r.push(x)}return r};
+const MODES={solo:"Seul",net:"En ligne à deux",duo:"À deux, un tél.",bot:"Contre l'ordi"},LV={facile:[4],moyen:[5],dur:[6],surprise:[4,5,6]},PAS={4:[3,4],5:[4,5],6:[4,6]}; // longueurs par niveau, puis nombre de coups visé
+const near=(w,S)=>{const r=[];for(let i=0;i<w.length;i++)for(const c of AZ){const x=w.slice(0,i)+c+w.slice(i+1);if(c!==w[i]&&S.has(x))r.push(x)}return r};
 // distance de chaque mot jusqu'à "a", en évitant les mots de "no"
 const dist=(a,S,no=[])=>{const d=new Map([[a,0]]),q=[a],n=new Set(no);for(const w of q)for(const x of near(w,S))if(!d.has(x)&&!n.has(x)){d.set(x,d.get(w)+1);q.push(x)}return d};
 const pick=a=>a[Math.random()*a.length|0];
@@ -129,9 +132,10 @@ const cur=()=>G.path[G.path.length-1],by=k=>(k-1+(G.first||0))%2,turn=()=>by(G.p
 const names=()=>G.mode==="net"?G.names:G.mode==="bot"?["Toi","L'ordi"]:["Joueur 1","Joueur 2"];
 
 function deal(lv){
-  const [lo,hi]=LV[lv];
+  // en mode surprise, la longueur change à chaque partie
+  const last=G?.goal.length,L=pick(LV[lv].length>1?LV[lv].filter(n=>n!==last):LV[lv]),[lo,hi]=PAS[L],noms=NOM.filter(w=>w.length===L);
   for(let k=0;k<300;k++){
-    const b=pick(NOM),d=dist(b,COM),o=NOM.filter(w=>{const n=d.get(w);return n>=lo&&n<=hi&&[...w].filter((c,i)=>c===b[i]).length<2});
+    const b=pick(noms),d=dist(b,COM),o=noms.filter(w=>{const n=d.get(w);return n>=lo&&n<=hi&&[...w].filter((c,i)=>c===b[i]).length<L-2});
     if(o.length){const a=pick(o);return[a,b,d.get(a)]}
   }
   return["rire","lune",4];
@@ -159,6 +163,7 @@ function party(){$("fx").innerHTML=Array.from({length:46},(_,i)=>`<i style="left
 let far=null,farFor="";
 function draw(fx){
   const w=cur(),n=G.path.length-1,p=G.path[n-1],bot=G.mode==="bot",wait=!G.over&&((bot&&turn()===1)||(net()&&turn()!==N?.me)),solo=G.mode==="solo";
+  $("scene").style.setProperty("--n",w.length);
   if(farFor!==G.goal){farFor=G.goal;far=dist(G.goal,ALL)}
   // le ciel passe du couchant à la nuit quand on s'approche du but
   const d0=far.get(G.path[0])||1,up1=G.over&&w===G.goal?1:Math.max(0,Math.min(1,1-(far.get(w)??d0)/d0));
@@ -237,11 +242,11 @@ function hint(){
 const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[^a-z]/g,"");
 function open(code){$("err").textContent="";$("wa").value=$("wb").value="";$("cd").value=code||"";try{$("nm").value||=localStorage.getItem("motamot-nom")||""}catch{}for(const n of["mode","level"])document.querySelectorAll(`[name=${n}]`).forEach(r=>r.checked=r.value===(n==="mode"&&code?"net":G[n]));form();$("dlg").showModal()}
 const seg=(n,o)=>Object.entries(o).map(([v,t])=>`<label><input type="radio" id="${n}-${v}" name="${n}" value="${v}"><span>${t}</span></label>`).join("");
-$("modes").innerHTML=seg("mode",MODES);$("levels").innerHTML=seg("level",{facile:"Facile<br>3 coups",moyen:"Moyen<br>4 ou 5",dur:"Difficile<br>6 et plus"});
+$("modes").innerHTML=seg("mode",MODES);$("levels").innerHTML=seg("level",{facile:"Facile<br>4 lettres",moyen:"Moyen<br>5 lettres",dur:"Difficile<br>6 lettres",surprise:"Surprise<br>ça change"});
 $("keys").innerHTML=["azertyuiop","qsdfghjklm","wxcvbn"].map(r=>`<div class="row">${[...r].map(c=>`<button data-c="${c}">${up(c)}</button>`).join("")}</div>`).join("");
 $("keys").onclick=e=>{const c=e.target.dataset.c;if(c)letter(c)};
 $("now").onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.i;say("Quelle lettre à la place du "+up(cur()[sel])+" ?");beep("tap");draw()}};
-addEventListener("keydown",e=>{if($("dlg").open||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))letter(e.key.toLowerCase());else if(/^Arrow(Left|Right)$/.test(e.key)&&!G.over){sel=sel<0?0:(sel+(e.key==="ArrowLeft"?3:1))%4;draw()}});
+addEventListener("keydown",e=>{if($("dlg").open||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))letter(e.key.toLowerCase());else if(/^Arrow(Left|Right)$/.test(e.key)&&!G.over){sel=sel<0?0:(sel+(e.key==="ArrowLeft"?cur().length-1:1))%cur().length;draw()}});
 $("undo").onclick=undo;$("hint").onclick=hint;$("menu").onclick=()=>open();
 function form(){const o=document.querySelector("[name=mode]:checked").value==="net",c=o&&room($("cd").value);$("fnet").hidden=!o;$("flv").hidden=$("fown").hidden=!!c;$("form").querySelector(".go").textContent=o?(c?"Rejoindre le salon":"Créer un salon"):"Jouer"}
 $("form").addEventListener("input",form);
@@ -257,7 +262,8 @@ $("form").onsubmit=e=>{
   if(o&&cd&&cd.length!==6)return $("err").textContent="Le code fait 6 caractères, comme LUNE42.";
   if((a||b)&&!(o&&cd)){
     const bad=[a,b].find(w=>!ALL.has(w));
-    if(bad!==undefined)return $("err").textContent=bad.length===4?up(bad)+" n'est pas dans le dictionnaire.":"Il faut deux mots de 4 lettres.";
+    if(bad!==undefined)return $("err").textContent=PAS[bad.length]?up(bad)+" n'est pas dans le dictionnaire.":"Il faut deux mots de 4, 5 ou 6 lettres.";
+    if(a.length!==b.length)return $("err").textContent="Les deux mots doivent avoir le même nombre de lettres.";
     if(a===b)return $("err").textContent="Choisis deux mots différents.";
     const n=dist(b,ALL).get(a);
     if(!n)return $("err").textContent=`Aucun chemin entre ${up(a)} et ${up(b)}. Change un des deux.`;
@@ -267,8 +273,8 @@ $("form").onsubmit=e=>{
   if(N)leave();
   if(!o)return start(v("mode"),v("level"),own);
   try{localStorage.setItem("motamot-nom",nm)}catch{}
-  if(net())start("solo","moyen");
-  join({code:cd||up(pick(NOM))+(10+Math.random()*50|0),me:cd?1:0,id:uid(),name:nm,level:v("level"),own});
+  if(net())start("solo","surprise");
+  join({code:cd||up(pick(NOM.filter(w=>w.length===4)))+(10+Math.random()*50|0),me:cd?1:0,id:uid(),name:nm,level:v("level"),own});
 };
 // ---------- Partie en ligne : chacun son téléphone ----------
 // Les deux téléphones s'échangent l'état de la partie par Supabase Realtime (diffusion). Rien n'est enregistré en base.
@@ -348,7 +354,7 @@ function leave(why){
   const was=N;if(was&&!why)tx({t:"bye"});
   if(was){clearInterval(was.iv);N=null;keep();setTimeout(()=>{try{was.cl?.removeChannel(was.ch);was.cl?.realtime.disconnect()}catch{}},400)}
   if(location.search)history.replaceState(null,"",location.pathname);
-  $("lob").close();if(net()||!G)start("solo","moyen");if(why){say(why,1);draw()}
+  $("lob").close();if(net()||!G)start("solo","surprise");if(why){say(why,1);draw()}
 }
 const link=()=>location.origin+location.pathname+"?salon="+N.code;
 function lobby(t){
@@ -369,7 +375,7 @@ function boot(){
   const code=room(new URLSearchParams(location.search).get("salon")),live=o&&Date.now()-o.at<432e5&&(!code||code===o.code);
   if(live&&g?.mode==="net"&&okG(g)&&g.ids[o.me]===o.id){G=g;N=o;sayTurn();draw();return join(o)}
   if(g?.mode!=="net"&&g?.path?.length&&g.path.every(w=>ALL.has(w))&&MODES[g.mode]&&LV[g.level]){G=g;serie=g.serie||0;if(!g.over)say("On reprend où tu en étais.");draw();botGo()}
-  else start("solo","moyen",["rire","lune",4]);
+  else start("solo","surprise",["rire","lune",4]);
   if(live)join({...o,on:false});else if(code.length===6)open(code);
 }
 boot();
