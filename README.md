@@ -1,6 +1,6 @@
 # Mot à mot
 
-Jeu d'échelle de mots en français : change une lettre à la fois pour atteindre le mot final. Seul, contre l'ordi, à deux sur un téléphone, ou en ligne avec chacun le sien.
+Jeu d'échelle de mots en français : change une lettre à la fois pour atteindre le mot final. Seul, contre l'ordi, ou de 2 à 6 joueurs, sur le même téléphone ou en ligne.
 
 - `index.html` : le jeu (page, style, code)
 - `mots.js` : le dictionnaire de 4, 5 et 6 lettres
