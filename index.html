@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Mot à mot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mot à mot"><meta name="theme-color" content="#121a4a">
+<meta property="og:title" content="Mot à mot"><meta property="og:description" content="Change une lettre à la fois et atteins le mot final avant l'autre."><meta property="og:image" content="https://ethan-vdw-05.github.io/mot-a-mot/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;800&display=swap">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2) format("woff2");font-display:swap}
+/* Une tour de blocs qui grimpe du couchant vers la nuit */
+:root{color-scheme:light;--ink:#1a2150;--cream:#fff6e3;--creamD:#d9bf95;--gold:#ffc928;--goldD:#c98500;--teal:#19b8a6;--tealD:#0c7d74;--pink:#ff5d8f;--pinkD:#bf2f63;--night:#121a4a;--big:"Lilita One","Arial Rounded MT Bold",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--night);color:#fff;font:600 16px/1.35 Figtree,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{height:100%;display:flex;flex-direction:column}
+#scene{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(#ff6a4d,#ffb45e 62%,#ffd98a);display:flex;flex-direction:column;align-items:center}
+.sky{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+#s2{background:linear-gradient(#5a2a78,#d8486f 48%,#ff9a62)}
+#s3{background:linear-gradient(#0a1140,#1c3a94 58%,#3f79c9)}
+#stars{color:#fff}#stars circle{animation:tw 3s infinite alternate}#stars circle:nth-child(3n){animation-delay:-1.5s}@keyframes tw{to{opacity:.25}}
+#scene>svg{position:absolute;pointer-events:none}
+#orb{width:170px;right:-34px;top:36px;transition:transform 1.2s}
+#cl{width:max(100%,560px);left:0;top:21%;animation:dr 26s ease-in-out infinite alternate}@keyframes dr{to{transform:translateX(-60px)}}
+#land{width:max(100%,640px);height:230px;left:50%;bottom:0;margin-left:calc(max(100%,640px)/-2);transition:transform .7s cubic-bezier(.3,1.2,.5,1)}
+header,#goal,#who,#now,#old{position:relative;width:100%;max-width:520px;padding-inline:14px}
+header{display:flex;align-items:center;gap:8px;padding-top:calc(10px + env(safe-area-inset-top))}
+h1{font:400 30px/1 var(--big);margin:0;flex:1;text-shadow:0 3px 0 #0004}
+header button{background:var(--night);border-radius:22px;min-height:44px;padding:0 16px;font-weight:800;box-shadow:0 3px 0 #0005}
+header button:active{transform:translateY(2px);box-shadow:0 1px 0 #0005}#snd{width:44px;padding:0;display:grid;place-items:center}#snd svg{width:22px}
+#goal{display:flex;align-items:center;gap:12px;margin-top:10px}
+#goal div:first-child{background:var(--night);border-radius:16px 16px 16px 5px;padding:8px 10px 12px;box-shadow:0 4px 0 #0004}
+#goal span{display:block;font-size:14px;font-weight:800;line-height:1.2}
+#target{display:flex;gap:5px;margin-top:6px}
+#info{background:var(--night);border-radius:12px;padding:7px 12px;box-shadow:0 4px 0 #0004}#count{font:400 21px/1.1 var(--big)!important;color:var(--gold)}
+.b{display:grid;place-items:center;font:400 28px/1 var(--big);color:var(--ink);background:var(--cream);width:38px;height:36px;border-radius:7px;box-shadow:inset 0 3px 0 #fff9,0 5px 0 var(--creamD);padding:0}
+.g{background:var(--gold);box-shadow:inset 0 3px 0 #fff8,0 5px 0 var(--goldD)}
+</style>
+<main><section id="scene">
+ <div class="sky" id="s2"></div><div class="sky" id="s3"></div>
+ <svg id="stars" class="sky" width="100%" height="100%" aria-hidden="true"></svg>
+ <svg id="orb" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="80" fill="#fff" opacity=".14"/><circle cx="85" cy="85" r="62" fill="#fff1c4"/><path d="M85 23a62 62 0 1 1-52 96 66 66 0 0 0 52-96z" fill="#f5d48d"/><g fill="#e6bd74"><ellipse cx="66" cy="66" rx="12" ry="10"/><ellipse cx="102" cy="104" rx="15" ry="12"/><circle cx="108" cy="58" r="7"/><circle cx="66" cy="112" r="6"/></g></svg>
+ <svg id="cl" viewBox="0 0 640 230" aria-hidden="true"><g fill="#fff" opacity=".32"><path d="M20 70q4-24 30-22 14-28 44-16 24-8 32 16 26-2 28 22z"/><path d="M470 176q4-26 34-24 16-30 48-16 26-8 34 18 28-2 30 22z"/><path d="M300 210q4-16 22-15 12-18 32-9 18-4 22 11 16 0 18 13z"/></g></svg>
+ <svg id="land" viewBox="0 0 640 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 110q90-70 180-20t170-30 150 24 140-24v170H0z" fill="#b8456b"/><path d="M0 150q110-60 230-10t210-20 200 20v90H0z" fill="#7a2f63"/><g fill="#43204f"><path d="M0 186q160-46 330-14t310-6v64H0z"/><path d="M70 184l20-58 20 58zM100 184l15-42 15 42zM520 180l22-66 22 66zM556 182l15-44 15 44zM30 190l13-36 13 36zM600 180l14-40 14 40z"/></g><g fill="#ffc928"><rect x="452" y="150" width="8" height="10"/><rect x="466" y="150" width="8" height="10"/></g><path d="M444 176v-32l19-16 19 16v32z" fill="#43204f"/><path d="M452 150h8v10h-8zM466 150h8v10h-8z" fill="#ffc928"/></svg>
+ <header><h1>Mot à mot</h1><button id="snd" aria-label="Son"></button><button id="menu">Partie</button></header>
+ <div id="goal"><div><span>Mot à atteindre</span><div id="target"></div></div><div id="info"><span id="count"></span><span id="par"></span></div></div>
+<style>
+#who{flex:1 1 84px;min-height:84px;max-height:150px;display:flex;align-items:flex-end;gap:10px;z-index:2}
+.pal{flex:none;width:66px;height:62px;overflow:visible;transform-origin:50% 100%}
+.pal .lid{animation:bl 4s infinite;transform-box:fill-box;transform-origin:50% 0}@keyframes bl{0%,94%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+.pal.act{animation:br 1.5s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05,.94)}}
+.pal.rest{opacity:.75;transform:scale(.82)}
+.pal.hop{animation:hop .6s cubic-bezier(.3,.7,.4,1)}@keyframes hop{0%{transform:scale(1.15,.75)}45%{transform:translateY(-46px) scale(.92,1.12)}80%{transform:translateY(0) scale(1.14,.8)}}
+.pal.no{animation:s .4s}.pal.win{animation:hop .7s infinite}
+#msg{flex:1;margin-bottom:20px;display:flex}#msg span{background:#fff;color:var(--ink);font-weight:800;font-size:15px;line-height:1.25;padding:9px 13px;border-radius:16px 16px 16px 4px;box-shadow:0 4px 0 #0003}#msg.r{justify-content:flex-end}#msg.r span{border-radius:16px 16px 4px 16px}
+#msg.no span{background:#c4193f;color:#fff}#msg span:empty{display:none}
+#now{display:flex;gap:7px;z-index:1;padding-bottom:9px}
+#now button{flex:1;width:auto;height:clamp(58px,11vh,90px);font-size:clamp(44px,8.5vh,70px);border-radius:12px;box-shadow:inset 0 5px 0 #fff9,0 9px 0 var(--creamD);transition:transform .15s cubic-bezier(.3,1.6,.6,1)}
+#now button.g{box-shadow:inset 0 5px 0 #fff8,0 9px 0 var(--goldD)}#now button:disabled{color:var(--ink);opacity:1}
+#now button[aria-pressed=true]{transform:translateY(-9px) rotate(-3deg);background:var(--teal);color:#fff;box-shadow:inset 0 5px 0 #fff5,0 18px 0 -1px #0005}
+.shake{animation:s .35s}@keyframes s{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#now.drop{animation:dp .32s cubic-bezier(.4,1.5,.6,1)}@keyframes dp{0%{transform:translateY(-70px)}}
+.flip{animation:fl .5s .08s backwards}@keyframes fl{0%{transform:scaleY(0) rotate(20deg)}60%{transform:scaleY(1.15)}}
+#old{flex:1 1 74px;min-height:30px;overflow-y:auto;scrollbar-width:none;list-style:none;margin:0;padding-bottom:12px}#old::-webkit-scrollbar{display:none}
+#old.sink{animation:sk .5s cubic-bezier(.4,1.4,.6,1)}@keyframes sk{0%{transform:translateY(-44px)}}
+#old li{display:flex;gap:5px;justify-content:center;margin:0 auto 6px;width:84%;position:relative}
+#old .b{flex:1;width:auto;height:38px;color:#fff;background:var(--c);box-shadow:inset 0 3px 0 #fff4,0 5px 0 var(--d)}#old .b.x{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9cde4}
+#old small{position:absolute;right:calc(100% + 5px);top:12px;width:12px;height:12px;border-radius:50%;background:var(--w);border:2px solid #fff}
+#fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}#fx i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:cf 2.6s linear forwards}@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+</style>
+ <div id="who"></div><div id="now"></div><ol id="old" aria-label="Mots déjà joués"></ol><div id="fx" aria-hidden="true"></div>
+</section>
+<style>
+#pad{background:var(--night);padding:12px 8px max(12px,env(safe-area-inset-bottom));border-top:5px solid #2a3680;z-index:3}#pad>div{max-width:520px;margin:auto}
+#keys{display:grid;gap:8px}.row{display:flex;gap:5px;justify-content:center}
+#keys button{flex:1;max-width:48px;height:44px;border-radius:9px;background:#3a4aa8;font:400 23px/1 var(--big);padding:0;box-shadow:inset 0 2px 0 #ffffff38,0 4px 0 #222d74}
+#keys.on button{background:var(--cream);color:var(--ink);box-shadow:inset 0 2px 0 #fff,0 4px 0 var(--creamD)}
+#keys button:active,#acts button:active,.go:active{transform:translateY(3px);box-shadow:none!important}
+#pad #acts{display:flex;gap:8px;margin-top:12px}#acts button{flex:1;min-height:44px;border-radius:12px;background:none;border:2px solid #5566c8;font-weight:800}#acts button:disabled,#keys button:disabled{opacity:.45}
+#acts #hint{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#end{text-align:center;padding:4px 8px}#end p{margin:0 0 14px}#endt{display:block;font:400 42px/1 var(--big);color:var(--gold);margin-bottom:6px}#endp,#ser{display:block}#ser{font-weight:800;color:#a9f0e6}
+#st{display:flex;justify-content:center;gap:6px;margin-bottom:8px}#st svg{width:46px;animation:fl .5s backwards}#st svg:nth-child(2){margin-top:-8px;animation-delay:.18s}#st svg:nth-child(3){animation-delay:.36s}
+.go{background:var(--pink)!important;color:var(--ink);font:400 25px/1 var(--big)!important;width:100%;min-height:56px;border-radius:16px;box-shadow:inset 0 3px 0 #fff6,0 6px 0 var(--pinkD)}
+</style>
+<section id="pad"><div id="keys"></div><div id="acts"><button id="undo">Annuler</button><button id="hint">Indice</button><button id="skip">Autres mots</button><button id="give" hidden>Abandonner</button><button id="quit" hidden>Quitter le salon</button></div>
+<div id="end" hidden><div id="st"></div><p><strong id="endt"></strong><span id="endp"></span><span id="ser"></span></p><button class="go" id="again">Rejouer</button><button id="quit2" hidden>Quitter le salon</button></div></section>
+</main>
+<style>
+dialog{width:min(560px,100%);max-width:none;margin:auto auto 0;border:0;border-top:7px solid var(--gold);border-radius:26px 26px 0 0;background:var(--cream);color:var(--ink);padding:20px 16px max(18px,env(safe-area-inset-bottom));max-height:94%;overflow:auto}
+dialog[open]{animation:up .35s cubic-bezier(.3,1.3,.5,1)}@keyframes up{0%{transform:translateY(60%)}}dialog::backdrop{background:#0a1140b8}
+dialog h2{font:400 32px/1 var(--big);margin:0 0 6px}dialog p{margin:0 0 14px}dialog :focus-visible{outline-color:var(--ink)}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;margin-bottom:6px;padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%}
+.seg span{display:grid;place-items:center;min-height:50px;background:#fff;border-radius:12px;box-shadow:0 4px 0 var(--creamD);font-size:15px;font-weight:800;text-align:center;line-height:1.15}
+.seg input:checked+span{background:var(--ink);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #000}.seg input:focus-visible+span{outline:3px solid var(--pink)}
+#own,.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}#own input,.two input{width:100%;height:50px;border:3px solid var(--creamD);border-radius:12px;background:#fff;text-align:center;font:400 25px var(--big);text-transform:uppercase}#own input::placeholder,.two input::placeholder{color:#6d6a80;text-transform:none;font:600 16px Figtree,sans-serif}
+#err{color:#b01236;font-weight:800;min-height:21px;font-size:15px}#modes{grid-template-columns:1fr 1fr}.nt{margin:0!important;font-size:15px}.two #nm{text-transform:none}#lob{text-align:center}#lobc{display:flex;gap:6px;justify-content:center;margin:14px 0 20px}#lobc .b{width:46px;height:50px;font-size:36px}#lobs{font-weight:800;min-height:44px}#lobq,#quit2{width:100%;min-height:44px;background:none;font-weight:800;margin-top:8px}.go:disabled{opacity:.6}
+#close{width:100%;min-height:44px;background:none;font-weight:800;margin-top:8px}
+</style>
+<dialog id="dlg"><form id="form" novalidate>
+<h2>Nouvelle partie</h2>
+<p>Change une seule lettre à la fois. Chaque étape doit être un vrai mot. Les accents ne comptent pas.</p>
+<fieldset><legend>Qui joue ?</legend><div class="seg" id="modes"></div></fieldset>
+<fieldset id="fnet" hidden><legend>Ton prénom et le code du salon</legend><div class="two"><input id="nm" maxlength="12" placeholder="ton prénom" aria-label="Ton prénom" autocomplete="off" spellcheck="false"><input id="cd" maxlength="6" placeholder="code reçu" aria-label="Code du salon" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="nt">Pas de code ? Laisse vide pour créer un salon et inviter quelqu'un.</p></fieldset>
+<fieldset id="flv"><legend>Difficulté</legend><div class="seg" id="levels"></div></fieldset>
+<fieldset id="fown"><legend>Tes propres mots (facultatif)</legend><div id="own"><input id="wa" maxlength="4" placeholder="départ" aria-label="Mot de départ" autocomplete="off" autocapitalize="characters" spellcheck="false"><input id="wb" maxlength="4" placeholder="arrivée" aria-label="Mot à atteindre" autocomplete="off" autocapitalize="characters" spellcheck="false"></div></fieldset><div id="err" role="alert"></div>
+<button class="go">Jouer</button><button type="button" id="close">Fermer</button>
+</form></dialog>
+<dialog id="lob"><h2 id="lobt"></h2><div id="lobc"></div><p id="lobs" role="status"></p><button class="go" id="share">Envoyer le lien</button><button id="lobq">Quitter le salon</button></dialog>
+<script>
+{
+// Listes de mots de 4 lettres, collés bout à bout, sans accents
+const cut=s=>s.match(/.{4}/g);
+const ALL=new Set(cut("abatabbeableaboiabotabriabusaccuacesacheacmeacneaconacreactaacteadneadosaedeaeraaereafinafroageeagesaghaagioagiragisagitaguiahanaidaaideaiesaiguaijeaileailsaimaaimeaineairaaireairsaiseaisyaleaalesalfaallaallealloaloialpealtoalunamasamenameramesamieamisamokamuianalanaranesangeanisanonanseanteanusaoutapexapicapisapreaptearasarcsarduarecaresariaarmaarmeartsarumaspeasseastiastuatilatonatreaubeaugeauneauraautoavalavecavenaveuavezavisaxaiaxasaxataxeeaxeraxesaxezaxisayezazurbabababybacsbaiebailbainbaisbalsbancbangbansbardbarnbarsbasabasebatabatebathbatibatsbaudbauxbavabavebayabayebeaibeasbeatbeaubebebecsbeerbeesbeezbegubekebelabelebenibersbetabetebeurbeysbibibicsbidebiefbienbilabilebillbinabinebisabisebitabitebitsbledblesbletbleublocboasbobobobsbockbodyboerboisboitbolsbomebondbonibonsboomborabordborebortbossbotebotsboucboueboumbousboutboxaboxeboysbraibranbrasbrefbricbriebrinbriobrisbrocbroubrrrbruibrunbrusbrutbueebuesbuisbullbunaburebuscbusebushbutabutebutscabscacacadecadicafecagecaidcakecalacalecalfcalocalscamecampcanacanecapecapscaricarscasacasecashcaticavacavececicedacedecelacelecenecenscentcepecepscerfceuxchahchaichapcharchaschatchefcherchezchiachicchiechocchouchuechuschutciaocielcilscimecinecinqciracirecitaciteclamclanclapclefclesclicclinclipclosclotclouclubcocacocococucodacodecoincoiscoitcokecolacolocolscoltcomaconeconfconiconscoolcoopcoqscorscosycotacotecoticoudcoupcourcouscoutcraccrancreacreecriacriccriecrincriscroccruecruscrutcubacubecuircuiscuitculaculeculscuracurecuvacuvecyanczardadadaimdaisdamadamedansdarddatadatedealdecadecidecodecudefidejadelademedemidemodenidentdeuxdeysdicodieudimedinadinedingdiradiredisediteditoditsdivadivedockdocudodododudogedoisdoitdoladoledolsdomedonadoncdonsdontdopadopedoradoredorsdortdosadosedotadotedotsdouadouedoumdouxdoxadragdrapdropdruedrusdualduceducsduelduesduitduneduosdupadupeduraduredurseauxebatecheechoechuecotecruecusedamedeneditegalelanelfeeliselitelleelueeluselutembuemetemeuemiaemieemiremisemitemoiemouemueemusemutentaenteenvieonseparepeeepiaepieepiseresergseroserraerreerseesseestuetaietaletatetauetesetocetreetuieueseuroexilexitexpofacefadafadefadofaimfaisfaitfaixfamefanafanefaonfardfarofarsfartfatsfautfauxfaxafaxefealfeesfelafelefendferafersferufetafetefetufeuefeusfeuxfevefiaifiasfiatficsfieefieffielfierfiesfieufiezfigefilafilefilmfilsfinefinifinsfionfiscfixafixeflacflanflicflocflopflotfloufluafluefluofluxfocsfoiefoinfoisfolkfolsfondfontfootforaforeforkforsfortfouifourfousfoutfoxefracfraifretfricfrisfritfrocfuelfugufuiefuirfuisfuitfullfumafumefunkfusafusefutefutsgadegagagagegagsgaiegaingaisgalagalegalsganggantgapsgaragaregarsgatagategaurgavagavegaysgazagazegeaigeekgelagelegelsgemigenagenegensgentgeragereginsgirlgitagiteglasgluiglusgnongnougoalgobagobegodagodegogogoimgojigolfgondgonggordgoregoumgourgoutgrasgraugreagrecgreegresgrilgrisgroggrosgrueguaigueagueeguesguetguisgurugussgymshadjhaiehaikhairhaishaithakahalahalehallhaloharoharthasehasthatahatehauthavahavehaviheinhelahelehereheroheurhierhieshifihilehoirholahomehomohorshotehouahouehouphouxhuaihuashuathueehuerhueshuezhuishuithumahumehunehureibisideeidemidesigneigueilesilotimamimbuincaindeinduinfoinneinoxinsuintiiodaiodeionsiotairaiirasiresirezirisisbaissuitemitouiuleivesivreixiajackjadejainjaisjalejansjanvjarsjasajasejavajazzjeanjeepjerkjetajetejetsjeunjeuxjobsjoiejojojolijoncjotajouajouejougjouijourjubejudojugejuifjuinjupejurajurejuryjutajutekakikalikamikanskartkatakavakawakepikhankhatkholkickkiefkifskikikilokilskiltkirskitskiwikolakorekrakksarkvaskwaslabolacalacelacsladsladylaiclaidlaielaislaitlamalamelandlapalapelapslardlavalavelayalayelegelegslentlesaleselestleurlevaleveliailiasliatlicelidoliedlieelienlierlieslieuliezliftligelimalimelinolionliralireliselitalitelitslivelobalobelobslochlocolodslofalofelofsloftlogelogoloinloirloislololonglooklordlorilorslotelotilotolotsloualouelouplovalovelueslugeluisluitlululumplunelutaluteluthluxaluxelynxlyrelysalysemachmacsmagemaiamaiemailmainmaismakimalemalimaltmamamamymanamansmarcmaremarimarkmarsmatamatemathmatimatsmauxmaximayamayemayomeatmecsmedemegamegimelamelemelomemememomenamenemensmentmenumeremersmesamessmetametsmeufmeusmeutmiammicamidimielmienmiesmilemilsmimamimemimiminamineminimiramiremiromirsmisamisemisomissmitamitemixamixemocomodemoiemoismokamolemolsmolymomemonomontmordmoremorsmortmotomotsmoudmouemousmoutmoxamoyemuaimuasmuatmueemuermuesmuetmuezmugemugimuidmulemunimuramuremurimursmusamuscmusemustmutamutenaannafenagenaifnainnaisnaitnajanananaosnardnasenazenazineckneesnefsnegoneneneonnerdnerfnetsneufneveniainiasniatnidsnieenierniesnieznifenifsnixenocenoelnoienoirnoixnomenomsnonenononopanopenordnotanotenouanouenousnovanovenoyanoyenuainuasnuatnueenuernuesnueznuisnuitnulsobeiobelobitobusocraocreodesoeiloeufogreohmsoiesoingointolimolleometomisomitonceondeonyxonzeopenopesoptaopteopusoralorbeordiordooreeoresorgeorinorleormeornaorneoryxosaiosasosatoseeoserosesosezossuotaiotasotatoteeoterotesotezouedouieouirouisouitoursoustouzoovesovinovnioyatpackpacspagepaiepainpairpaispaitpaixpalepalipalspamapamepanapanepanspaonpapapapepapipapyparaparcparepariparspartparupatapatepatipavapavepayapayepayspeanpeaupelapelependpenepeonpepeperdpereperfperiperspesapesepesopetapetepeuhpeulpeurpeutpeuxpezepfftpiafpianpicapicspiedpiespieupifapifepifspigepilapilepinepinspionpipapipepipipirepisepitapitepiveplanplatpliaplieplisplocplotplusplutpneupoilpoispoixpolepolipolopolypondpontpoolpopeporcporeportposaposepostpotepotspoufpourpouxprespretpriaprieprispritprixprofprosproupuaipuaspuatpubspucepueepuerpuespuezpuispullpumapunapunipunkpupepurepursputeputtpuysquadquaiquelquizquoiracerackradaraderaftrageraiaraidraierailraisrajarakiralaraleramarameramirangraniranzraparaperaptrarerasaraserashratarateratsraveravirayarayereacreairealreasreatrecuredureelreerreesreezregiregsreinreisreluremsrendrenerepsrepuretsrevareverevurhesrhumrialriasridariderielrienriesriezriftrimarimeringripariperirarireriterivariverixerobaroberobsrockrocsrodaroderoisrolerondroofrosaroserosirotaroterotirotsrouaroueroufrouirouxruairuasruatruderueeruerruesruezrugirunerusaruserushrutssacssagasagesainsaissaitsakesakisalasalesalisamesanasangsanssapasapesarisatisaufsaursautsaxesaxoscanscatsciascieseausecsseinselfselssemasemesenesenssentsepsseptseraserfserssertsetsseulsevesevisexesexyshahshowsialsiedsieesiensillsilosilssimasiresirssisesitesiumskaiskiaskieskifskinskisslamslipslowsmogsnobsocssodasodesofasoftsoiesoifsoinsoirsoissoitsojasolesolosolssomasonosonssontsoresorssortsotssouesouksoulsoussoyaspamspotstarstemstepstopstucsuaisuassuatsubisucasucesucssueesuersuessuezsuiesuifsuissuitsumosuresurfsurisursswaptacotacstacttaeltaietaintaistaittalatalctaletanktanstanttaontapatapetapitaratardtaretaritarotatatatetauxtaxataxetaxitechteckteesteksteletelltelstendtenutesttetatetetetuthaithesthonthymtianticstientifstigetikitilttinstinttipitiratiretirstisatisetititocstofutogetoittoletolutomatometondtongtonstopatopetopotopstordtoretorstorttorytototouatouetourtoustouttouxtractramtrektrestriatrietrintriotriptristroctroptrottroutructsartuaituastuattubatubetubstueetuertuestueztufstunetupiturcturftutotututypatypetypotzarubaculnaulveunauunesunieunirunisunitupasureeuresurgeurneurususaiusasusatuseeuserusesusezuvaluveevagivainvairvaisvalsvaluvampvansvapevarsvasevautvauxveauvecuvedavelaveldveleveloveluvendventvenuversvertvetevetovetsvetuveufveutveuxvexavexevicevidavideviesvifsvilevilsvinavinevinsvintviocviolviravirevisavisevitevivevlanvoeuvoievoirvoisvoitvoixvolavolevolsvoltvomivontvotavotevouavouevousvracvraivueswattwhigwifiwikiyackyaksyangyardyensyetiyeuxyeyeyogayogiyoleyuanyuzuzainzanizebuzeeszelezendzerozetazibazibezigszinczizizonazonezoomzooszoukzozo")); // tous les mots acceptés
+const COM=new Set(cut("abatabbeabriabusacneacteafinageeagesagiragisagitaideaiesaiguaijeaileaimeaineaireairsaiseallealloamasameramesamieamisanesangeaoutarmeartsaubeauraautoavalavecaveuavezavisaxeeaxesayezazurbacsbaiebailbainbancbangbarsbasebatibatsbauxbavebeatbeaubebebeerbetabetebidebienbisebitsbledbleublocboisboitbondbonsboombordbossboucboueboumboutboxebrasbrefbriebrinbriobrisbrunbrutbushbutebutscafecagecalecamecampcapecapscarscasacasecavececicelacentcerfceuxcharchatchefcherchezchicchiechocchouchutciaocielcilscinecinqcireciteclanclefclesclicclinclipclosclouclubcococodecoincolscomaconecotecoupcourcoutcrancreacreecriecriscruecruscubecuircuitcurecuvedamedansdatadatedecudefidejadelademidentdeuxdieudingdiradiredisediteditsdoisdoitdomedoncdonsdontdoredorsdortdosedotedouedouxdrapducsduelduesdunedupeduredurseauxechoegalelanelfeelleelueelusemetemisemueepeeestuetatetesetreetuieuroexilfacefadefaimfaisfaitfautfauxfeesferafersfetefeuxfierfigefilefilmfilsfinefinifinsfixeflanflicflotfloufluxfoiefoinfoisfondfontfootfortfourfretfricfuirfuisfuitfumefutsgagegaingaisgalagaleganggantgaregarsgavegelegenegensgeregitegoalgolfgoutgrasgrecgresgrisgrosgrueguethaiehaishallhalohautheinhierhorshotehuishuitideeidemilesilotirisissuivrejadejazzjeepjetejetsjeuxjobsjoiejolijouajouejougjourjudojugejuinjupejurajurejurykartkilokitslacslaiclaidlaitlamalamelardlavelegslentleurlevelicelieelienlierlieslieulionlirelitslobeloftlogelogoloinloirloislonglorslotolotsloueloupluneluxelynxmagemailmainmaismaremarimarsmauxmecsmelemememenementmenumeremersmetsmidimielmienmineminimiremisemissmodemoismontmoremortmotomotsmousmuetmunimuremursmusenagenaifnainnaitneesnerfnetsneufnidsniernoelnoienoirnoixnomsnordnotenousnoyenuesnuitnulsobusoeiloeufogreoiesomisondeonzeopteoralorgeorneoserosesosezoterouedouieoursovnipagepaiepainpairpaixpalepanspapapapepapyparcparepariparspartparupatepavepayepayspeaupelepepeperdpereperipesepeurpeutpeuxpiafpicspiedpigepilepinspionpipepirepiseplanplatplieplispluspneupoilpoispolepolipolopontporcportposepotepotspoufpourpouxprespretprieprispritprixprofprospucepuispullpumapunipurepursputequaiquelquoiraceraderageraidraierailraleramerangrareraserateratsravirayerealrecureelreinrelurendreverevurhumriderienrimerireriteriveroberockroisrolerondroserotirouerouxruderuesrusesacssagasagesainsaissaitsalesangsanssaufsautscieseausecsseinselssemesenssentseptseraserssertsetsseulsevesiensiresiteskisslipsodasoiesoifsoinsoirsoissoitsojasolesolosolssonssontsorssortsoulsoussubisuissuitsuresurfsurstacttaintaistaittanttapetardtaretatetauxtaxetaxiteletelstendtenutesttetetetuthontientigetiretirstoittoletometonstordtorttourtoustouttouxtramtrestriotroptrottroutructubetueetuertuestueztunetypeunieunirunisuniturnevainvaisvaluvasevautvauxveauvecuvelovendventvenuversvertvetovetuveufveutveuxvexevicevideviesvifsvinsvintviolvirevisavisevitevivevoeuvoievoirvoisvoitvoixvolevolsvomivontvotevouevousvracvraivuesyeuxyogazelezerozinczone")); // mots courants : tirages, indices, ordinateur
+const NOM=cut("bainbancbeaubetebleuboisbordboucboueboxebrascagecapecavecentcerfchatchefchoucielcinqcireclefclescloucoinconecotecoupcourcriscubecuircuvedamedatedentdeuxdieudosedrapduelduneeauxelanetuifacefaimfaitfetefeuxfilefilmfilsfinefoiefoinfondfourgaingantgaregolfgoutgrasgrisgroshallhierhuitjadejazzjeuxjoiejourjugejuinjupekilolaitlamalamelardlaveleurlienlieulionlitslogelotoloupluneluxemagemailmainmaremarsmenumeremidimielminemodemoismontmortmotomotsmuetnainnerfnidsnoelnoirnoixnordnuitoeiloeufogreondeourspagepainpaixpapeparcpartpatepayspeauperepeurpiedpilepionpipepireplanplatpneupoilpoispolepolipontporcportposepouxprixpucepullpumaquairacerageraierailramerangratsreveriderireriveroberockroisrolerondroserouerusesagesalesangsaufseauseinsensseptsiresitesodasoiesoifsoirsojasolssonssorttardtaxetetethontoittometourtouxtramtroutructubevaseveauveloventversvertvicevidevinsvoixvolevoteyeuxzerozinczone"); // mots de départ et d'arrivée
+const $=i=>document.getElementById(i),AZ="abcdefghijklmnopqrstuvwxyz",up=s=>s.toUpperCase();
+const MODES={solo:"Seul",net:"En ligne à deux",duo:"À deux, un tél.",bot:"Contre l'ordi"},LV={facile:[3,3],moyen:[4,5],dur:[6,9]};
+const near=(w,S)=>{const r=[];for(let i=0;i<4;i++)for(const c of AZ){const x=w.slice(0,i)+c+w.slice(i+1);if(c!==w[i]&&S.has(x))r.push(x)}return r};
+// distance de chaque mot jusqu'à "a", en évitant les mots de "no"
+const dist=(a,S,no=[])=>{const d=new Map([[a,0]]),q=[a],n=new Set(no);for(const w of q)for(const x of near(w,S))if(!d.has(x)&&!n.has(x)){d.set(x,d.get(w)+1);q.push(x)}return d};
+const pick=a=>a[Math.random()*a.length|0];
+let serie=0,G,sel=-1,timer=0,said=["",0];
+const cur=()=>G.path[G.path.length-1],by=k=>(k-1+(G.first||0))%2,turn=()=>by(G.path.length); // by(k) : joueur du coup k
+const names=()=>G.mode==="net"?G.names:G.mode==="bot"?["Toi","L'ordi"]:["Joueur 1","Joueur 2"];
+
+function deal(lv){
+  const [lo,hi]=LV[lv];
+  for(let k=0;k<300;k++){
+    const b=pick(NOM),d=dist(b,COM),o=NOM.filter(w=>{const n=d.get(w);return n>=lo&&n<=hi&&[...w].filter((c,i)=>c===b[i]).length<2});
+    if(o.length){const a=pick(o);return[a,b,d.get(a)]}
+  }
+  return["rire","lune",4];
+}
+function start(mode,level,own){
+  clearTimeout(timer);
+  const [a,b,par]=own||deal(level);
+  G={mode,level,path:[a],goal:b,serie:serie,par,over:"",hints:0,bot:0,own:!!own};sel=-1;
+  farFor="";say(mode==="solo"?"Touche une lettre, puis sa remplaçante.":mode==="duo"?"Joueur 1 commence. Le premier sur "+up(b)+" gagne.":"À toi ! Le premier sur "+up(b)+" gagne.");
+  draw();
+}
+const say=(t,no)=>{said=[t,no]};
+function save(){try{localStorage.setItem("motamot",JSON.stringify(G))}catch{}}
+const li=(w,p)=>[...w].map((c,i)=>p&&p[i]!==c?`<i>${up(c)}</i>`:up(c)).join("");
+// Couleurs des étages de la tour, puis les deux créatures
+const FL=[["#0f8f84","#0a625b"],["#d13a70","#8f1f49"],["#4457c9","#2b3a94"],["#c2540f","#863705"]],WHO=["#19b8a6","#ff5d8f"];
+const pal=(k,c)=>`<svg class="pal ${c}" viewBox="0 0 66 62" aria-hidden="true"><path d="M20 58v-8M46 58v-8" stroke="#1a2150" stroke-width="7" stroke-linecap="round"/>${k?'<path d="M14 20L10 3l15 9zM52 20L56 3 41 12z" fill="#bf2f63"/>':'<path d="M33 12V4" stroke="#0c7d74" stroke-width="4"/><circle cx="33" cy="4" r="5" fill="#ffc928"/>'}<path d="M33 9c18 0 27 12 27 27 0 13-9 18-27 18S6 49 6 36C6 21 15 9 33 9z" fill="${WHO[k]}"/><path d="M52 16c5 5 8 12 8 20 0 13-9 18-27 18-9 0-16-1-20-4 30 2 42-10 39-34z" fill="#1a2150" opacity=".18"/><circle cx="24" cy="29" r="9" fill="#fff"/><circle cx="43" cy="29" r="9" fill="#fff"/><circle cx="26" cy="30" r="4.5" fill="#1a2150"/><circle cx="41" cy="30" r="4.5" fill="#1a2150"/><g class="lid" fill="${WHO[k]}"><rect x="14" y="19" width="39" height="20"/></g>${c==="no"?'<path d="M27 46q6-6 12 0" fill="none" stroke="#1a2150" stroke-width="3" stroke-linecap="round"/>':'<path d="M26 42q7 9 14 0z" fill="#1a2150"/>'}</svg>`;
+const star=on=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l6.500 13.500 14.500 2-10.500 10.300 2.500 14.700L24 36.500 11 43.500l2.500-14.700L3 18.500l14.500-2z" fill="${on?"#ffc928":"#2a3680"}" stroke="${on?"#c98500":"#3a4aa8"}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+let mute=false,ac;try{mute=localStorage.getItem("motamot-son")==="non"}catch{}
+// Petits sons synthétisés : [fréquence, départ, durée]
+const SON={tap:[[520,0,.05]],ok:[[440,0,.09],[660,.08,.14]],no:[[170,0,.12],[130,.1,.16]],win:[[523,0,.12],[659,.11,.12],[784,.22,.12],[1047,.33,.35]]};
+function beep(k){if(mute)return;try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();for(const [f,t,d] of SON[k]){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=k==="no"?"sawtooth":"triangle";o.frequency.value=f;g.gain.setValueAtTime(k==="no"?.06:.16,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}}catch{}}
+function sndIcon(){$("snd").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#fff"/><path d="${mute?"M16 9l5 6M21 9l-5 6":"M16 9q2.500 3 0 6M19 6.500q4.500 5.500 0 11"}"/></svg>`;$("snd").setAttribute("aria-pressed",!mute)}
+function party(){$("fx").innerHTML=Array.from({length:46},(_,i)=>`<i style="left:${Math.random()*100}%;background:${["#ffc928","#ff5d8f","#19b8a6","#fff"][i%4]};--x:${Math.random()*120-60|0}px;--r:${Math.random()*1400-700|0}deg;animation-delay:${Math.random()*.7}s"></i>`).join("");setTimeout(()=>$("fx").innerHTML="",3600)}
+let far=null,farFor="";
+function draw(fx){
+  const w=cur(),n=G.path.length-1,p=G.path[n-1],bot=G.mode==="bot",wait=!G.over&&((bot&&turn()===1)||(net()&&turn()!==N?.me)),solo=G.mode==="solo";
+  if(farFor!==G.goal){farFor=G.goal;far=dist(G.goal,ALL)}
+  // le ciel passe du couchant à la nuit quand on s'approche du but
+  const d0=far.get(G.path[0])||1,up1=G.over&&w===G.goal?1:Math.max(0,Math.min(1,1-(far.get(w)??d0)/d0));
+  $("s2").style.opacity=Math.min(1,up1*2.2);$("s3").style.opacity=$("stars").style.opacity=Math.max(0,up1*2-1);
+  $("orb").style.transform=`scale(${.75+up1*.4})`;$("land").style.transform=`translateY(${Math.min(200,n*38)}px)`;
+  $("target").innerHTML=[...G.goal].map((c,i)=>`<b class="b ${w[i]===c?"g":""}">${up(c)}</b>`).join("");
+  $("count").textContent=n+(n>1?" coups":" coup");$("par").textContent="faisable en "+G.par;
+  if(net()){$("count").textContent=G.sc.join(" - ");$("par").textContent=G.names.join(" / ")}
+  for(const i of["undo","hint","skip"])$(i).hidden=net();for(const i of["give","quit","quit2"])$(i).hidden=!net();$("again").textContent="Rejouer";$("again").disabled=false;
+  // étages précédents, le plus récent en haut
+  $("old").innerHTML=G.path.slice(0,-1).map((x,i)=>{const q=G.path[i-1],[c,d]=FL[i%4];return`<li style="--c:${c};--d:${d}" aria-label="${up(x)}${i&&!solo?", "+names()[by(i)]:""}">${i&&!solo?`<small style="--w:${WHO[by(i)]}"></small>`:""}${[...x].map((l,k)=>`<b class="b ${q&&q[k]!==l?"x":""}">${up(l)}</b>`).join("")}</li>`}).reverse().join("");
+  $("now").innerHTML=[...w].map((c,i)=>`<button class="b ${c===G.goal[i]?"g":""} ${fx==="ok"&&p&&p[i]!==c?"flip":""}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Lettre ${i+1} : ${up(c)}${c===G.goal[i]?", bien placée":""}" ${G.over||wait?"disabled":""}>${up(c)}</button>`).join("");
+  for(const [e,c] of [["now",fx==="ok"?"drop":fx==="no"?"shake":""],["old",fx==="ok"?"sink":""]]){$(e).className="";void $(e).offsetWidth;$(e).className=c}
+  // qui parle : le joueur dont c'est le tour
+  const t=solo?0:G.over?(G.win??0):turn(),mood=k=>G.over?(solo||k===G.win?"win":"rest"):fx==="no"&&k===t?"no":fx==="ok"&&(solo||k!==t)?"hop":k===t?"act":"rest";
+  $("who").innerHTML=pal(0,mood(0))+`<div id="msg" role="status" aria-live="polite" class="${said[1]?"no":""} ${t?"r":""}"><span></span></div>`+(solo?"":pal(1,mood(1)));
+  $("msg").firstChild.textContent=net()&&N?.off&&!G.over?(N.up?G.names[1-N.me]+" est hors ligne. La partie reprend à son retour.":"Connexion perdue. Nouvel essai…"):said[0];
+  $("keys").className=sel>=0?"on":"";$("keys").querySelectorAll("button").forEach(b=>b.disabled=wait);
+  $("undo").disabled=wait||n===0;$("hint").disabled=wait;
+  $("keys").hidden=$("acts").hidden=!!G.over;$("end").hidden=!G.over;
+  if(G.over){
+    $("endt").textContent=net()&&G.win===N?.me?"Tu gagnes !":G.over;$("endp").textContent=G.fin;
+    const s=solo?Math.max(1,3-(n>G.par)-(n>G.par+2)-(G.hints>0)):0;$("st").innerHTML=solo?[1,2,3].map(k=>star(k<=s)).join(""):"";
+    $("ser").textContent=solo&&G.serie>1?`${G.serie} victoires d'affilée`:"";
+  }
+  if(fx)beep(G.over?"win":fx);
+  if(fx&&G.over&&!(bot&&G.win===1)&&!(net()&&G.win!==N.me))party();
+  save();
+}
+function play(x){
+  G.path.push(x);sel=-1;const n=G.path.length-1,who=names()[by(n)];
+  if(x===G.goal){
+    G.win=G.mode==="solo"?0:by(n);if(net())G.sc[G.win]++;if(G.mode==="solo")G.serie=++serie;
+    G.over=G.mode==="solo"?"Bravo !":G.mode!=="bot"?who+" gagne !":n%2?"Tu gagnes !":"L'ordi gagne !";
+    G.fin=G.mode==="solo"?(n<=G.par?`${n} coups : tu ne peux guère faire mieux.`:`${n} coups. C'est faisable en ${G.par}.`)+(G.hints?` Indices : ${G.hints}.`:""):`${up(G.path[0])} est devenu ${up(G.goal)} en ${n} coups.`;
+    say("");draw("ok");return net()&&sync();
+  }
+  if(!near(x,ALL).some(y=>!G.path.includes(y))){
+    if(G.mode==="solo")say("Cul-de-sac : annule ton dernier coup.",1);
+    else{G.win=by(n);if(net())G.sc[G.win]++;G.over=G.mode==="bot"?(n%2?"Tu gagnes !":"L'ordi gagne !"):who+" gagne !";G.fin="Plus aucun mot possible après "+up(x)+".";say("")}
+    draw("ok");return net()&&sync();
+  }
+  say(G.mode==="solo"?"":G.mode!=="bot"?"Au tour de "+names()[turn()]+".":n%2?"L'ordi réfléchit…":"À toi !");
+  if(net())sayTurn();draw("ok");sync();botGo();
+}
+function botGo(){
+  clearTimeout(timer);
+  if(G.mode!=="bot"||turn()!==1||G.over)return;
+  timer=setTimeout(()=>{
+    const free=S=>near(cur(),S).filter(y=>!G.path.includes(y)),d=dist(G.goal,ALL,G.path.slice(0,-1)),o=free(COM).filter(x=>d.has(x)),all=o.length?o:free(ALL);
+    if(free(ALL).includes(G.goal))return play(G.goal);
+    const D=x=>d.get(x)??99,min=Math.min(...all.map(D));
+    // éviter souvent de laisser la victoire à un seul coup
+    const safe=all.filter(x=>D(x)>1),best=Math.min(...safe.map(D));
+    play(min===1&&safe.length&&Math.random()<.6?pick(safe.filter(x=>D(x)===best)):pick(all.filter(x=>D(x)===min)));
+  },1100);
+}
+function letter(c){
+  if(G.over||(G.mode==="bot"&&turn()===1)||(net()&&turn()!==N.me))return;
+  if(sel<0){say("Touche d'abord la lettre à changer.",1);return draw("no")}
+  const w=cur(),x=w.slice(0,sel)+c+w.slice(sel+1);
+  if(x===w)return;
+  if(!ALL.has(x)){say(up(x)+" n'est pas dans le dictionnaire.",1);return draw("no")}
+  if(G.path.includes(x)){say(up(x)+" est déjà au tableau.",1);return draw("no")}
+  play(x);
+}
+function undo(){if(G.path.length<2)return;clearTimeout(timer);G.path.length-=G.mode==="bot"?Math.min(2,G.path.length-1):1;sel=-1;say("");draw()}
+function hint(){
+  const no=G.path.slice(0,-1);let x;
+  for(const S of [COM,ALL]){const d=dist(G.goal,S,no),o=near(cur(),S).filter(y=>d.has(y)&&!G.path.includes(y));if(o.length){const m=Math.min(...o.map(y=>d.get(y)));x=o.find(y=>d.get(y)===m);break}}
+  if(!x){say("Plus de chemin d'ici : annule un coup.",1);return draw("no")}
+  const i=[...x].findIndex((c,k)=>c!==cur()[k]);
+  if(G.tip===x){say("Essaie "+up(x)+".")}else{G.tip=x;G.hints++;say("Change la lettre "+(i+1)+". Encore un indice pour voir le mot.")}
+  sel=i;draw();
+}
+const norm=s=>s.toLowerCase().replace(/œ/g,"oe").normalize("NFD").replace(/[^a-z]/g,"");
+function open(code){$("err").textContent="";$("wa").value=$("wb").value="";$("cd").value=code||"";try{$("nm").value||=localStorage.getItem("motamot-nom")||""}catch{}for(const n of["mode","level"])document.querySelectorAll(`[name=${n}]`).forEach(r=>r.checked=r.value===(n==="mode"&&code?"net":G[n]));form();$("dlg").showModal()}
+const seg=(n,o)=>Object.entries(o).map(([v,t])=>`<label><input type="radio" id="${n}-${v}" name="${n}" value="${v}"><span>${t}</span></label>`).join("");
+$("modes").innerHTML=seg("mode",MODES);$("levels").innerHTML=seg("level",{facile:"Facile<br>3 coups",moyen:"Moyen<br>4 ou 5",dur:"Difficile<br>6 et plus"});
+$("keys").innerHTML=["azertyuiop","qsdfghjklm","wxcvbn"].map(r=>`<div class="row">${[...r].map(c=>`<button data-c="${c}">${up(c)}</button>`).join("")}</div>`).join("");
+$("keys").onclick=e=>{const c=e.target.dataset.c;if(c)letter(c)};
+$("now").onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.i;say("Quelle lettre à la place du "+up(cur()[sel])+" ?");beep("tap");draw()}};
+addEventListener("keydown",e=>{if($("dlg").open||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))letter(e.key.toLowerCase());else if(/^Arrow(Left|Right)$/.test(e.key)&&!G.over){sel=sel<0?0:(sel+(e.key==="ArrowLeft"?3:1))%4;draw()}});
+$("undo").onclick=undo;$("hint").onclick=hint;$("menu").onclick=()=>open();
+function form(){const o=document.querySelector("[name=mode]:checked").value==="net",c=o&&room($("cd").value);$("fnet").hidden=!o;$("flv").hidden=$("fown").hidden=!!c;$("form").querySelector(".go").textContent=o?(c?"Rejoindre le salon":"Créer un salon"):"Jouer"}
+$("form").addEventListener("input",form);
+$("close").onclick=()=>$("dlg").close();
+$("skip").onclick=()=>{serie=0;start(G.mode,G.level)};$("again").onclick=again;
+$("snd").onclick=()=>{mute=!mute;try{localStorage.setItem("motamot-son",mute?"non":"oui")}catch{}sndIcon();beep("ok")};sndIcon();
+$("stars").innerHTML=Array.from({length:44},(_,i)=>`<circle cx="${(i*61.8)%100}%" cy="${(i*37.3)%88}%" r="${1+i%3*.6}" fill="#fff"/>`).join("");
+$("form").onsubmit=e=>{
+  e.preventDefault();
+  const v=n=>document.querySelector(`[name=${n}]:checked`).value,a=norm($("wa").value),b=norm($("wb").value);let own;
+  const o=v("mode")==="net",nm=clean($("nm").value),cd=room($("cd").value);
+  if(o&&!nm)return $("err").textContent="Écris ton prénom.";
+  if(o&&cd&&cd.length!==6)return $("err").textContent="Le code fait 6 caractères, comme LUNE42.";
+  if((a||b)&&!(o&&cd)){
+    const bad=[a,b].find(w=>!ALL.has(w));
+    if(bad!==undefined)return $("err").textContent=bad.length===4?up(bad)+" n'est pas dans le dictionnaire.":"Il faut deux mots de 4 lettres.";
+    if(a===b)return $("err").textContent="Choisis deux mots différents.";
+    const n=dist(b,ALL).get(a);
+    if(!n)return $("err").textContent=`Aucun chemin entre ${up(a)} et ${up(b)}. Change un des deux.`;
+    own=[a,b,dist(b,COM).get(a)||n];
+  }
+  $("dlg").close();
+  if(N)leave();
+  if(!o)return start(v("mode"),v("level"),own);
+  try{localStorage.setItem("motamot-nom",nm)}catch{}
+  if(net())start("solo","moyen");
+  join({code:cd||up(pick(NOM))+(10+Math.random()*50|0),me:cd?1:0,id:uid(),name:nm,level:v("level"),own});
+};
+// ---------- Partie en ligne : chacun son téléphone ----------
+// Les deux téléphones s'échangent l'état de la partie par Supabase Realtime (diffusion). Rien n'est enregistré en base.
+const SB=["https://egmccheegmierpyaeuth.supabase.co","sb_publishable_Z3HNJzHk3RUdFcS0L8BqmA_EKGQ8DDa"]; // clé publique, faite pour être visible
+let N=null; // salon : {code, me (0 hôte, 1 invité), id, name, peer, seen, off}
+const net=()=>G.mode==="net",clean=s=>String(s??"").replace(/[<>&"'`]/g,"").trim().slice(0,12),room=s=>up(String(s??"").normalize("NFD").replace(/[^a-z0-9]/gi,"")).slice(0,6);
+const uid=()=>Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join("");
+const keep=()=>{try{N?localStorage.setItem("motamot-salon",JSON.stringify({code:N.code,me:N.me,id:N.id,name:N.name,peer:N.peer,level:N.level,on:N.on,at:Date.now()})):localStorage.removeItem("motamot-salon")}catch{}};
+const lib=()=>window.supabase?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="supabase.js";s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+const tx=m=>{const n=N;if(n?.ch&&n.up)n.ch.send({type:"broadcast",event:"m",payload:{...m,from:n.id,name:n.name}})};
+const rank=g=>g.path.length*2+(g.over?1:0);
+const okG=g=>g&&g.mode==="net"&&Array.isArray(g.path)&&g.path.length&&g.path.every((w,i)=>ALL.has(w)&&(!i||near(g.path[i-1],ALL).includes(w)))&&ALL.has(g.goal)&&LV[g.level]&&Array.isArray(g.ids)&&Array.isArray(g.names)&&Array.isArray(g.sc)&&[0,1].includes(g.first)&&Number.isInteger(g.round);
+const sayTurn=()=>say(G.over?"":turn()===N.me?"À toi ! Change une lettre.":"Au tour de "+G.names[1-N.me]+"…");
+const sync=()=>tx({t:"state",G});
+
+async function join(s){
+  drop();const me=N={...s,seen:0,off:false,up:false};keep();lobby("Connexion…");
+  try{
+    await lib();if(N!==me)return;
+    me.cl=window.supabase.createClient(SB[0],SB[1],{auth:{persistSession:false,autoRefreshToken:false}});
+    me.ch=me.cl.channel("motamot-"+me.code,{config:{broadcast:{self:false}}});
+    me.ch.on("broadcast",{event:"m"},e=>{if(N===me)rx(e.payload)}).subscribe(st=>{
+      if(N!==me)return;
+      me.up=st==="SUBSCRIBED";
+      if(me.up){lobby(me.me?"Salon rejoint. On attend l'hôte…":"En attente de l'autre joueur…");tx({t:"hello"})}
+      else lobby("Connexion perdue. Nouvel essai…");
+    });
+    me.iv=setInterval(beat,3000);
+  }catch{if(N===me)lobby("Impossible de se connecter. Vérifie ton réseau, puis réessaie.")}
+}
+function beat(){
+  if(!N)return;
+  if(N.me&&!N.on)tx({t:"hello"});else if(N.on)tx({t:"ping",v:[G.round,rank(G)]});
+  const off=N.on&&(!N.up||Date.now()-N.seen>10000);
+  if(off!==N.off&&net()){N.off=off;draw()}
+}
+function rx(m){
+  if(!m||typeof m!=="object"||m.from===N.id)return;
+  if(m.t==="full"){if(m.to===N.id&&N.me&&!N.on)leave("Ce salon est déjà complet.");return}
+  if(m.t==="hello"){
+    if(N.me)return;
+    if(N.peer&&N.peer!==m.from)return tx({t:"full",to:m.from});
+    N.peer=m.from;N.seen=Date.now();
+    if(N.on&&net()){sync();return}
+    N.on=true;keep();deck(clean(m.name)||"Joueur 2");return;
+  }
+  if(m.t==="state"){
+    const g=m.G;if(!okG(g)||g.ids[N.me]!==N.id||g.ids[1-N.me]!==m.from)return;
+    N.peer=m.from;N.seen=Date.now();
+    const fresh=!N.on||!net();
+    if(fresh||g.round>G.round||(g.round===G.round&&rank(g)>rank(G))){
+      const fx=!fresh&&g.round===G.round;
+      N.on=true;keep();$("lob").close();$("dlg").close();
+      G={...g,names:g.names.map(clean),sc:g.sc.map(Number)};if(!fx)farFor="";sel=-1;sayTurn();draw(fx?"ok":"");
+    }else if(rank(g)<rank(G)||g.round<G.round)sync();
+    return;
+  }
+  if(m.from!==N.peer)return;
+  N.seen=Date.now();if(N.off){N.off=false;draw()}
+  if(m.t==="ping"&&net()&&Array.isArray(m.v)&&(m.v[0]<G.round||(m.v[0]===G.round&&m.v[1]<rank(G))))sync();
+  if(m.t==="again"&&!N.me&&G.over)again();
+  if(m.t==="bye")leave((G.names?.[1-N.me]||"L'autre joueur")+" a quitté le salon.");
+}
+// l'hôte tire les mots, le premier joueur change à chaque manche
+function deck(guest){
+  const [a,b,par]=N.own||deal(N.level),old=net()&&G.ids?.[0]===N.id&&G.ids[1]===N.peer?G:null,round=old?old.round+1:1;N.own=null;
+  G={mode:"net",level:N.level,path:[a],goal:b,par,over:"",hints:0,round,first:(round-1)%2,sc:old?old.sc:[0,0],ids:[N.id,N.peer],names:[N.name,guest||G.names[1]]};
+  farFor="";sel=-1;$("lob").close();$("dlg").close();sayTurn();draw();beep("win");sync();
+}
+function again(){if(!net())return start(G.mode,G.level);if(N.me){tx({t:"again"});$("again").textContent="On attend "+G.names[0]+"…";$("again").disabled=true}else deck()}
+function giveUp(){
+  const b=$("give");if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Sûr ? Touche encore";setTimeout(()=>{delete b.dataset.sure;b.textContent="Abandonner"},2500);return}
+  G.win=1-N.me;G.sc[G.win]++;G.over=G.names[G.win]+" gagne !";G.fin=N.name+" abandonne la manche.";say("");draw("no");sync();
+}
+function drop(){if(!N)return;clearInterval(N.iv);const {cl,ch}=N;if(cl){try{cl.removeChannel(ch);cl.realtime.disconnect()}catch{}}N=null}
+function leave(why){
+  const was=N;if(was&&!why)tx({t:"bye"});
+  if(was){clearInterval(was.iv);N=null;keep();setTimeout(()=>{try{was.cl?.removeChannel(was.ch);was.cl?.realtime.disconnect()}catch{}},400)}
+  if(location.search)history.replaceState(null,"",location.pathname);
+  $("lob").close();if(net()||!G)start("solo","moyen");if(why){say(why,1);draw()}
+}
+const link=()=>location.origin+location.pathname+"?salon="+N.code;
+function lobby(t){
+  if(N.on&&net())return;
+  $("lobt").textContent=N.me?"Tu rejoins le salon":"Invite l'autre joueur";$("lobc").innerHTML=[...N.code].map(c=>`<b class="b g">${c}</b>`).join("");
+  $("lobs").textContent=t;$("share").hidden=!!N.me;if(!$("lob").open)$("lob").showModal();
+}
+async function share(){
+  const url=link(),text=`Viens jouer à Mot à mot avec moi ! Code du salon : ${N.code}`;
+  try{if(navigator.share)await navigator.share({title:"Mot à mot",text,url});else{await navigator.clipboard.writeText(text+" "+url);$("share").textContent="Lien copié"}}catch(e){if(e?.name!=="AbortError")$("lobs").textContent="Envoie ce code à l'autre joueur : "+N.code}
+}
+$("share").onclick=share;$("lobq").onclick=()=>leave();$("lob").oncancel=e=>{e.preventDefault();leave()};
+$("give").onclick=giveUp;$("quit").onclick=$("quit2").onclick=()=>leave();
+// un iPhone verrouillé coupe la connexion : on la rouvre au retour
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&N&&(Date.now()-N.seen>8000||!N.up)){const {code,me,id,name,peer,level,on,own}=N;join({code,me,id,name,peer,level,on,own})}});
+function boot(){
+  let g,o;try{g=JSON.parse(localStorage.getItem("motamot"));o=JSON.parse(localStorage.getItem("motamot-salon"))}catch{}
+  const code=room(new URLSearchParams(location.search).get("salon")),live=o&&Date.now()-o.at<432e5&&(!code||code===o.code);
+  if(live&&g?.mode==="net"&&okG(g)&&g.ids[o.me]===o.id){G=g;N=o;sayTurn();draw();return join(o)}
+  if(g?.mode!=="net"&&g?.path?.length&&g.path.every(w=>ALL.has(w))&&MODES[g.mode]&&LV[g.level]){G=g;serie=g.serie||0;if(!g.over)say("On reprend où tu en étais.");draw();botGo()}
+  else start("solo","moyen",["rire","lune",4]);
+  if(live)join({...o,on:false});else if(code.length===6)open(code);
+}
+boot();
+}
+</script></body></html>
